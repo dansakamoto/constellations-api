@@ -139,10 +139,10 @@ class Homepage:
                         border-bottom: 2px solid var(--color2);
                         }
 
-                        a.footer-link {
+                        .notice a {
                         color: var(--color1);
                         }
-                        a.footer-link:hover {
+                        .notice a:hover {
                         color: var(--color1);
                         border-top: 2px solid #734b5e;
                         border-bottom: 2px solid #734b5e;
@@ -279,7 +279,7 @@ class Homepage:
                     <div class="header">
                     <h1>Constellations API</h1>
                     <p class="subtitle">
-                        An endpoint for getting JSON-formatted lists of stars by constellation region from the <a href="https://simbad.cds.unistra.fr/simbad/">SIMBAD&nbsp;Astronomical&nbsp;Database</a>.<br>Created to support artistic projects, this tool retrieves position and brightness data but may not include all of the error/precision details necessary for scientific research.
+                        An endpoint for getting JSON-formatted lists of stars by constellation region from the <a target="_blank" href="https://simbad.cds.unistra.fr">SIMBAD&nbsp;Astronomical&nbsp;Database</a>.<br>Created to support artistic projects, this tool retrieves position and brightness data but may not include all of the error/precision details necessary for scientific research.
                     </div>
                     <div class="content">
                     <p>supported keys:</p>
@@ -294,7 +294,7 @@ class Homepage:
                     </u>
                     </div>
                     <div class="notice">
-                        <p>Data is cached for a period of time, but constellations that haven't been viewed in a while may take a minute to load while data from SIMBAD is refreshed.</p><p><a class="footer-link" href="https://github.com/dansakamoto/constellations-api">View on github</a> for more information about what information is included in responses.</p>
+                        <p>Data is cached for a period of time, but constellations that haven't been viewed in a while may take a minute to load while data from SIMBAD is refreshed. Additionally, load times may be even longer if SIMBAD is experiencing service outages. If unable to connect to the default endpoint, Constellations API will keep checking mirrors until it finds one that's accepting connections.</p><p>Check <a target="_blank" href="https://simbad.cds.unistra.fr">the SIMBAD homepage</a> for service notices.</p><p><a target="_blank" href="https://github.com/dansakamoto/constellations-api">View on github</a> for more information about what information is included in responses.</p>
                     </div>
                     </main>
                 </body>

@@ -12,3 +12,5 @@ wheels/
 # Dev stuff
 data
 .env
+
+.DS_Store

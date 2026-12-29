@@ -8,6 +8,9 @@ from lookup_codes import constellations
 import rate_limiter as rl
 import asyncio, redis, json, os, sys
 
+import logging
+logger = logging.getLogger(__name__)
+
 app = FastAPI(docs_url=None, redoc_url=None)
 @app.get("/healthz")
 def health_check():
@@ -67,19 +70,24 @@ def call_SIMBAD(item_key: str):
 
     STAR_CODE = constellations[SELECTED.lower()]
     
-    try:
-        simbad = Simbad(timeout=2000)
-
-        simbad.add_votable_fields(
-            "otype", "mesDistance", "plx_value", "plx_qual", "plx_err", "plx_err_prec",  "V", "G"
-        )
-        
-        info_simbad = simbad.query_object(
-            STAR_CODE, wildcard=True, criteria="otype = 'star..'", async_job=True
-        )
-    except:
-        print("Error connecting to SIMBAD", file=sys.stderr)
-        return {"status": "error", "details": "Error connecting to SIMBAD. Wait a moment and try again."}
+    for server in Simbad.servers_list:
+        try:
+            simbad = Simbad(timeout=2000, simbad_server=server)
+            simbad.add_votable_fields(
+                "otype", "mesDistance", "plx_value", "plx_qual",
+                "plx_err", "plx_err_prec", "V", "G",
+            )
+            info_simbad = simbad.query_object(
+                STAR_CODE, wildcard=True, criteria="otype = 'star..'", async_job=True
+            )
+            break
+        except Exception:
+            logger.exception("SIMBAD mirror %s failed", server)
+    else:
+        return {
+            "status": "error",
+            "details": "All SIMBAD mirrors are currently unavailable. Please try again later.",
+        }
 
     found_ids = {}
     data_formatted = {
